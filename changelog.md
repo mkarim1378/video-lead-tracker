@@ -5,6 +5,17 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [1.6.0] - 2026-12-01
+
+### Added
+- **Public Likes REST API & Popular Sorting** (`VLT_Likes_Controller`): exposed `karno_likes` REST field on `post` and `vlt_video`, public `POST /wp-json/karno/v1/like` endpoint (supports both guests and logged-in users with per-visitor deduplication and `Cache-Control: no-store`), and `karno_sort=popular` query sorting via `rest_post_query` / `rest_vlt_video_query`.
+- **Saved Videos & Login Redirect Bridge**: exposed `window.karnoVideoAuth` + `wp_ajax_karno_toggle_saved_video` for persisting logged-in users' saved `vlt_video` IDs in `_karno_saved_videos` user meta, plus `woocommerce_login_redirect` and Voorodak `backurl` bridge to automatically return users to the originating page after login.
+
+### Changed
+- `VLT_VERSION` bumped 1.5.0 → 1.6.0.
+
+---
+
 ## [1.5.0] - 2026-10-19
 
 ### Added
